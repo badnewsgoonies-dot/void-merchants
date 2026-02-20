@@ -1,0 +1,13 @@
+POLISH: DONE
+build: NOT RUN
+tests: NOT RUN (not executed in this pass)
+fixes:
+- Imported SHIPS into src/logic/game_state.ts and removed local SHIP_LIBRARY
+- Updated ship lookup in findShipDef to read from SHIPS
+- Updated TitleScene ship options to 4 content ships, mapped to TEX.SHIP_* textures, and use content stats
+- Reworked SceneWiring to bind scene event handlers on each scene's create lifecycle (with safe rebind handling)
+- Updated CombatScene to emit combatAction as { action: { action: CombatAction } }
+- Kept Event/Station payload compatibility and confirmed bridge expects choiceId and { commodityId, quantity }
+- Confirmed resolveEventChoice is exported in game_state and delegates to events.ts
+- Updated GameOverScene turns display to prefer player.turnsPlayed (fallback to turnNumber)
+- Updated EventScene to emit eventChoice with choiceId only (bridge expects that contract)
